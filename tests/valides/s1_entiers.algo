@@ -1,0 +1,13 @@
+    /* Teste le type Entier, Lire, *, - et les parenthèses. */
+
+Algorithme Rectangle
+Variables
+   longueur, largeur, perimetre, aire, reste : Entier;
+Debut
+   Lire(longueur);
+   Lire(largeur);
+   perimetre <- 2 * (longueur + largeur);
+   aire <- longueur * largeur;
+   reste <- 100 - aire;
+   Ecrire(aire);
+Fin
