@@ -1,0 +1,8 @@
+Algorithme C
+Variables
+  a, b : Entier;
+Debut
+  a <- 10;
+  b <- (a - 2) * (a + (3 - 1)) / 4;
+  Ecrire(b);
+Fin

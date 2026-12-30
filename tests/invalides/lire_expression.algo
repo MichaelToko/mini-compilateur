@@ -1,0 +1,6 @@
+Algorithme F
+Variables
+  x : Entier;
+Debut
+  Lire(x + 1);
+Fin

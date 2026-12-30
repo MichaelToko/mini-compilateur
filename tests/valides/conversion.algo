@@ -1,0 +1,9 @@
+Algorithme D
+Variables
+  n : Entier;
+  x : Reel;
+Debut
+  x <- -2.5;
+  n <- Entier(x);
+  Ecrire(-n);
+Fin
