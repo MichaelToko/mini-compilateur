@@ -4,6 +4,8 @@ int yylex(void);
 void yyerror(const char *s);
 extern int yylineno;
 extern int erreurs_lexicales;
+#include <string.h>
+extern char *yytext;
 %}
 %define parse.error verbose
 
@@ -54,7 +56,13 @@ facteur : PAREN_OUVRANTE expression PAREN_FERMANTE
 void yyerror(const char *s) {
     printf("Ligne %d : %s\n", yylineno, s);
 }
-int main(void) {
+int main(int argc, char **argv) {
+    if (argc > 1 && strcmp(argv[1], "--tokens") == 0) {
+        int t;
+        while ((t = yylex()) != 0)
+            printf("Ligne %d : %s(%s)\n", yylineno, yysymbol_name(YYTRANSLATE(t)), yytext);
+        return erreurs_lexicales > 0;
+    }
     if (yyparse() == 0 && erreurs_lexicales == 0) {
         printf("Analyse syntaxique : OK\n");
         return 0;
